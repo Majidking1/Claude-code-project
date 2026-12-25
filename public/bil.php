@@ -32,7 +32,7 @@ if ($bil) {
 <title><?= h($titel) ?></title>
 <meta name="description" content="<?= h($beskrivning) ?>">
 <?= $kanonisk ?>
-<meta name="theme-color" content="#c8c9cb">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:site_name" content="Hanno Auto">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:type" content="website">
@@ -45,10 +45,10 @@ if ($bil) {
 <link rel="preload" href="/assets/fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.blocketcdn.se" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=cb540f3c">
+<link rel="stylesheet" href="/assets/site.css?v=1dbbd57a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","@id":"https://www.hannoauto.se/#foretag","name":"Hanno Auto","legalName":"Hanno Group AB","url":"https://www.hannoauto.se/","logo":"https://www.hannoauto.se/assets/hanno-auto-logo.svg","image":"https://www.hannoauto.se/assets/og.jpg","telephone":"+46767029991","email":"info@hannoauto.se","address":{"@type":"PostalAddress","streetAddress":"Brunnsängsvägen 20","postalCode":"152 42","addressLocality":"Södertälje","addressCountry":"SE"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}}</script>
 <?= $jsonld ?>
-<script src="/assets/site.js?v=cb540f3c" defer></script>
+<script src="/assets/site.js?v=1dbbd57a" defer></script>
 </head>
 <body>
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -82,12 +82,12 @@ if ($bil) {
 </div>
 <main id="innehall">
 <div id="bil" aria-live="polite">
-  <section class="bilsida"><div class="bil-topp"><a class="bak" href="/bilar">Alla bilar</a><h1><?= h($rubrik) ?></h1></div><div class="scen"></div><div class="bil-golv"></div></section>
+  <section class="bilsida"><a class="bak" href="/bilar">Alla bilar</a><div class="scen"></div><div class="bil-golv"><h1><?= h($rubrik) ?></h1></div></section>
 </div>
 </main>
 <footer class="fot">
   <div class="fot-in">
-    <a class="logo" href="/"><img src="/assets/hanno-auto-logo.svg" width="266" height="56" alt="Hanno Auto, till startsidan"></a>
+    <a class="logo" href="/"><img src="/assets/hanno-auto-logo.svg" width="190" height="40" alt="Hanno Auto, till startsidan"></a>
     <p><a href="tel:+46767029991">076-702 99 91</a><br><a href="mailto:info@hannoauto.se">info@hannoauto.se</a></p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanno+Auto+Brunns%C3%A4ngsv%C3%A4gen+20+S%C3%B6dert%C3%A4lje" target="_blank" rel="noopener">Brunnsängsvägen 20<br>152 42 Södertälje</a></p>
     <p>Alla dagar 08–20<br>Boka tid innan du kommer</p>

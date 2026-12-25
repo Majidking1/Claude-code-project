@@ -1,15 +1,14 @@
 # Design
 
-**Idé:** hela sajten är studion där bilarna är fotade. Vägg, golvlist, golv. Rubriker står på listen som bilarna gör. Där det saknas en bil är platsen tom, och där kan kundens bil stå.
+**Idé:** vit sida, loggans blå och riktiga foton. Bilen och priset ska synas först, resten ska vara lätt att hitta.
 
-**Färg**, hämtad ur fotona och loggan:
-vägg `#c8c9cb` till `#d2d2d1`, papper `#eeefef`, golv `#68696b` till `#565657`, svart `#0f1112`, blått `#0096d9`.
-Blått betyder "här händer något": reglage, understrykning, hover och ett fält med kontaktuppgifter. Vit text på blått har för låg kontrast, använd svart.
+**Färg:** vitt `#ffffff`, ljus yta `#f1f5f7`, text `#10161a`, dämpad text `#505c64`, linje `#d8dfe4`.
+Blått `#0096d9` är loggans färg och används i regskylten och reglagen. `#0079b2` är samma blå, mörkare, till knappar, länkar och fältet "Sälj eller byt in din bil". Vit text får bara ligga på den mörkare.
 
-**Typsnitt:** Sofia Sans Extra Condensed 800 till rubriker, namn och priser (samma smala skyltstil som loggan). Sofia Sans till löptext. Båda ligger på egen server.
+**Typsnitt:** Sofia Sans Extra Condensed till rubriker, bilnamn och priser (samma smala stil som loggan). Sofia Sans till löptext. Vanliga gemener, aldrig hela rubriker i versaler. Båda ligger på egen server.
 
-**Form:** foton har raka hörn och går kant i kant. Knappar och fält har 6 px radie, som en regskylt.
+**Form:** 6 px radie på knappar och fält, 4 px på foton.
 
-**Rörelse:** lamporna i studion tänds när startsidan öppnas, och bilen glider med när man öppnar dess sida. Allt stängs av för den som valt mindre rörelse.
+**Startsidan:** bilarna står i prisordning i en rad som man drar i. Det är sajtens enda specialgrepp.
 
-**Undvik:** kort med ram och skugga, ikoner i rutor, små versala överrubriker, dekorativa toningar, genererade bilbilder, påhittade omdömen.
+**Undvik:** grå toningar, ritade bakgrunder, jätterubriker, kort med skugga, ikoner i rutor, versala överrubriker, stora siffror som dekoration, påhittade omdömen.

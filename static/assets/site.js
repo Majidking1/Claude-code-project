@@ -48,7 +48,7 @@
     const set = c.bild.includes('/dynamic/') ? `srcset="${[480, 640, 960, 1280].map(w => `${esc(storlek(c.bild, w + 'w'))} ${w}w`).join(',')}" sizes="${sizes}"` : '';
     return `<span class="foto"><img ${set} src="${esc(c.bild)}" alt="${esc(c.namn)}${c.ar ? ', ' + c.ar : ''}, snett framifrån" width="1280" height="960" crossorigin="anonymous" ${lat ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" draggable="false" ${extra}></span>`;
   }
-  /* Hitta golvlisten (mörkaste raden vid bildens vänsterkant) så att väggen blir obruten mellan bilarna. */
+  /* Hitta golvlisten (mörkaste raden vid bildens vänsterkant) så att alla bilar står på samma höjd. */
   const duk = document.createElement('canvas'); duk.width = 256; duk.height = 960;
   const ritare = duk.getContext('2d', { willReadFrequently: true });
   function linjera(img) {
@@ -61,7 +61,7 @@
     } catch {}
   }
   document.addEventListener('load', e => { if (e.target.matches?.('.foto img')) linjera(e.target); }, true);
-  // Fel vid laddning: prova grundbilden en gång, visa sedan tom studioplats i stället för trasig bild
+  // Fel vid laddning: prova grundbilden en gång, visa sedan en tom yta i stället för trasig bild
   document.addEventListener('error', e => {
     const i = e.target; if (!i.matches?.('.foto img')) return;
     if (i.srcset) { const u = i.getAttribute('src'); i.removeAttribute('srcset'); i.src = u + '?om=1'; } else i.remove();
@@ -71,7 +71,6 @@
   const adress = c => '/bil?id=' + c.id;
   const pris = c => c.pris ? kr(c.pris) : 'Pris på begäran';
   const kort = (c, sizes) => `<a class="kort" href="${adress(c)}">${foto(c, sizes)}<div class="kort-text"><h3>${esc(c.namn)}</h3><strong class="kort-pris">${pris(c)}</strong><p>${fakta(c)}</p></div></a>`;
-  const tomPlats = `<a class="kort plats" href="/salj-bil"><span class="foto"></span><div class="kort-text"><h3>Plats för din bil</h3><p>Sälj den till oss eller byt in den.</p></div></a>`;
   const TREDJE = '(max-width:640px) 100vw,(max-width:960px) 50vw,34vw', FJARDE = '(max-width:960px) 50vw,25vw';
   const fel = `<div class="tomt"><h2>Lagret går inte att hämta just nu</h2><p>Se bilarna <a href="${BLOCKET}" target="_blank" rel="noopener">på Blocket</a> eller ring <a href="tel:${TEL}">076-702 99 91</a>.</p></div>`;
   const skelett = n => Array(n).fill('<div class="kort"><span class="foto"></span><span class="kort-text">&nbsp;</span></div>').join('');
@@ -149,12 +148,11 @@
     matt.observe(lankar[0]);
   }
 
-  function mening(form, alla) {
-    const driv = $('[name=drivmedel]', form), namn = { Bensin: 'bensin', Diesel: 'diesel', El: 'el', 'Hybrid bensin': 'bensin och el', 'Hybrid diesel': 'diesel och el', 'Plug-in Bensin': 'laddhybrid, bensin', 'Plug-in Diesel': 'laddhybrid, diesel' };
-    unika(alla, 'drivmedel').forEach(([v]) => driv.add(new Option(namn[v] ?? v.toLowerCase(), v)));
+  function snabbsok(form, alla) {
+    for (const k of ['marke', 'drivmedel']) unika(alla, k).forEach(([v]) => form.elements[k].add(new Option(v, v)));
     const rakna = () => {
       const n = alla.filter(passar(new URLSearchParams(new FormData(form)))).length;
-      $('[data-antal]', form).textContent = n ? `Visa ${n} ${n === 1 ? 'bil' : 'bilar'}` : 'Ingen just nu, visa ändå';
+      $('[data-antal]', form).textContent = n ? `Visa ${n} ${n === 1 ? 'bil' : 'bilar'}` : 'Inga träffar just nu';
     };
     form.addEventListener('change', rakna); rakna();
   }
@@ -198,8 +196,8 @@
         el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min || 1) * 100 + '%');
       }
       const traff = alla.filter(passar(p)); if (SORT[p.get('sort')]) traff.sort(SORT[p.get('sort')]);
-      hall.innerHTML = traff.length ? traff.map(c => kort(c, FJARDE)).join('') + tomPlats
-        : `<div class="tomt"><h2>Ingen bil passar just nu</h2><p>Lätta på något filter, eller ring och berätta vad du letar efter så säger vi till om något liknande är på väg in.</p><p><a class="btn" href="tel:${TEL}">Ring 076-702 99 91</a></p></div>`;
+      hall.innerHTML = traff.length ? traff.map(c => kort(c, FJARDE)).join('')
+        : `<div class="tomt"><h2>Ingen bil passar just nu</h2><p>Ta bort ett filter, eller ring och berätta vad du letar efter.</p><p><a class="btn" href="tel:${TEL}">Ring 076-702 99 91</a></p></div>`;
       const aktiva = [...p.keys()].filter(k => k !== 'sort').length;
       $('[data-traffar]').textContent = aktiva ? `${traff.length} av ${alla.length} bilar` : `${alla.length} bilar`;
       $('[data-rensa]').hidden = !aktiva;
@@ -232,13 +230,16 @@
         </div>
       </div>
       <div class="kalkyl">
+        ${valjbar ? '<div data-bilfoto></div>' : ''}
         <div class="kalkyl-ut" aria-live="polite"><output data-o="manad"></output><span>i månaden</span></div>
         <p class="kalkyl-extra" data-o="mer"></p>
-        <small>Ett räkneexempel, inte ett erbjudande. Räntan i exemplet har du själv ställt in. Din ränta och eventuella avgifter bestäms av långivaren efter kreditprövning.</small>
+        <small>Ett räkneexempel, inte ett erbjudande. Långivaren bestämmer din ränta och eventuella avgifter efter kreditprövning.</small>
         <p class="lan-varning"><strong>Att låna kostar pengar!</strong> Om du inte kan betala tillbaka skulden i tid riskerar du en betalningsanmärkning. Det kan leda till svårigheter att få hyra bostad, teckna abonnemang och få nya lån. För stöd, vänd dig till budget- och skuldrådgivningen i din kommun. Kontaktuppgifter finns på <a href="https://www.konsumentverket.se" target="_blank" rel="noopener">konsumentverket.se</a>.</p>
       </div></form>`;
     const f = $('form', rot), o = k => $(`[data-o=${k}]`, rot);
     if (valjbar) f.elements.bil.selectedIndex = Math.floor(medPris.length * .74);
+    const visaBil = () => { const c = medPris[f.elements.bil.selectedIndex]; $('[data-bilfoto]', rot).innerHTML = c ? foto(c, '(max-width:960px) 92vw,44vw') : ''; };
+    if (valjbar) { visaBil(); f.elements.bil.addEventListener('change', visaBil); }
     const rakna = () => {
       if (valjbar) { $('[data-eget]', rot).hidden = f.elements.bil.value !== ''; if (f.elements.bil.value) f.elements.pris.value = f.elements.bil.value; }
       const P = Math.max(0, Number(f.elements.pris.value) || 0), ins = P * f.elements.insats.value / 100, L = P - ins;
@@ -257,34 +258,35 @@
     const id = new URLSearchParams(plats().search).get('id'), c = alla.find(x => x.id === id);
     if (!c) {
       document.title = 'Bilen är inte kvar | Hanno Auto';
-      rot.innerHTML = `<section class="sidhuvud"><div class="wall"><h1>Bilen är inte kvar</h1></div><div class="floor"><p class="lead">Den är såld eller borttagen. Här är de senaste som kommit in.</p><p><a class="btn ljus" href="/bilar">Se hela lagret</a></p></div></section><section class="del"><div class="hall tre">${alla.slice(0, 3).map(x => kort(x, TREDJE)).join('')}</div></section>`;
+      rot.innerHTML = `<section class="sidhuvud"><h1>Bilen är inte kvar</h1><p class="lead">Den är såld eller borttagen. Här är de senaste som kommit in.</p><a class="btn" href="/bilar">Se hela lagret</a></section><section class="del" style="padding-top:0"><div class="hall tre">${alla.slice(0, 3).map(x => kort(x, TREDJE)).join('')}</div></section>`;
       return;
     }
     document.title = `${c.namn}${c.ar ? ' ' + c.ar : ''}, ${pris(c)} | Hanno Auto`;
     const arende = `Hej! Jag är intresserad av er ${c.namn}${c.ar ? ' ' + c.ar : ''} för ${pris(c)}. Finns den kvar?`.replace(/\u00a0/g, ' ');
     const lika = alla.filter(x => x.id !== id && x.pris && c.pris).sort((a, b) => Math.abs(a.pris - c.pris) - Math.abs(b.pris - c.pris)).slice(0, 3);
     const rader = [['Årsmodell', c.ar], ['Miltal', c.mil !== null && tal(c.mil) + '\u00a0mil'], ['Växellåda', c.vaxellada], ['Drivmedel', c.drivmedel], ['Drivning', c.drivning]].filter(x => x[1]);
-    const tecken = c.namn.length, langst = Math.max(...c.namn.split(' ').map(s => s.length));
     rot.innerHTML = `<section class="bilsida">
-        <div class="bil-topp" style="--h:${Math.min(11, 215 / tecken).toFixed(2)}vw;--hm:${Math.min(22, 205 / langst).toFixed(2)}vw"><a class="bak" href="/bilar">Alla bilar</a><h1>${c.namn.split(' ').map(o => `<span class="hel">${esc(o)}</span>`).join(' ')}</h1></div>
-        <div class="scen">${foto(c, '(max-width:640px) 112vw,75vw', false)}</div>
-        <div class="bil-golv"><p class="bil-pris">${pris(c)}</p><dl class="bil-fakta">${rader.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
+        <a class="bak" href="/bilar">Alla bilar</a>
+        <div class="scen">${foto(c, '(max-width:960px) 92vw,60vw', false)}</div>
+        <div class="bil-golv">
+          <h1>${esc(c.namn)}</h1>
+          <p class="bil-pris">${pris(c)}</p>
+          <dl class="bil-fakta">${rader.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+          <p class="knapprad"><a class="btn" href="tel:${TEL}">Ring 076-702 99 91</a><a href="sms:${TEL}?&body=${encodeURIComponent(arende)}">Skicka sms</a><a href="mailto:info@hannoauto.se?subject=${encodeURIComponent(c.namn + (c.ar ? ' ' + c.ar : ''))}&body=${encodeURIComponent(arende)}">Mejla</a></p>
+          <p class="annons"><a href="${c.url}" target="_blank" rel="noopener">Fler bilder och utrustning på Blocket</a></p>
+        </div>
       </section>
       <div class="bil-in">
-        ${c.pris ? '<section><h2>Vad blir det i månaden?</h2><div data-kalkyl></div></section>' : '<section></section>'}
+        ${c.pris ? '<section><h2>Månadskostnad</h2><div data-kalkyl></div></section>' : '<section></section>'}
         <aside>
-          <section class="kontaktruta"><h2>Se den på plats</h2>
-            <p>Ring eller skriv först, så vet du att bilen finns kvar och att vi har tid för dig. Vi har öppet alla dagar 08–20 på Brunnsängsvägen 20 i Södertälje.</p>
-            <p class="knapprad"><a class="btn stor" href="tel:${TEL}">Ring 076-702 99 91</a><a href="sms:${TEL}?&body=${encodeURIComponent(arende)}">Skicka sms</a><a href="mailto:info@hannoauto.se?subject=${encodeURIComponent(c.namn + (c.ar ? ' ' + c.ar : ''))}&body=${encodeURIComponent(arende)}">Mejla</a></p></section>
-          <section><h2>Alla bilder och utrustning</h2>
-            <p>Interiörbilder, utrustningslista och bilens historik finns i vår annons.</p>
-            <p><a href="${c.url}" target="_blank" rel="noopener">Öppna annonsen på Blocket</a></p></section>
-          <section><h2>Har du en bil i dag?</h2>
-            <p>Vi tar gärna din nuvarande bil i inbyte. <a href="/salj-bil">Få den värderad</a>.</p></section>
+          <section><h2>Se bilen</h2>
+            <p>Brunnsängsvägen 20 i Södertälje, alla dagar 08–20. Ring och boka en tid innan du kommer.</p></section>
+          <section><h2>Byt in din bil</h2>
+            <p>Vi tar din nuvarande bil i inbyte. <a href="/salj-bil">Få den värderad</a></p></section>
         </aside>
       </div>
       ${lika.length ? `<section class="del"><div class="rubrik"><h2>I samma prisklass</h2><a href="/bilar">Hela lagret</a></div><div class="hall tre">${lika.map(x => kort(x, TREDJE)).join('')}</div></section>` : ''}
-      <div class="mobilrad"><strong>${pris(c)}</strong><a class="btn ljus" href="tel:${TEL}">Ring om bilen</a></div>`;
+      <div class="mobilrad"><strong>${pris(c)}</strong><a class="btn" href="tel:${TEL}">Ring om bilen</a></div>`;
     const k = $('[data-kalkyl]', rot); if (k) kalkyl(k, alla, c);
     const img = $('.scen img', rot); if (img?.complete && img.naturalWidth) linjera(img);
   }
@@ -303,8 +305,8 @@
     const stig = plats().pathname.replace(/\.html$|\.php$/, '');
     $$('.nav a,.meny nav a').forEach(a => a.getAttribute('href') === stig || (stig === '/bil' && a.getAttribute('href') === '/bilar') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $$('.plat input').forEach(plat);
-    const hallar = $$('main [data-bilar]'), radEl = $('#rad'), meningEl = $('#mening'), filterEl = $('#filter'), bilEl = $('#bil');
-    const behov = hallar.length || radEl || bilEl || $('[data-kalkyl]') || $('[data-antal-lager]');
+    const hallar = $$('main [data-bilar]'), radEl = $('#rad'), sokEl = $('#snabbsok'), filterEl = $('#filter'), bilEl = $('#bil');
+    const behov = hallar.length || radEl || bilEl || $('[data-kalkyl]');
     if (!behov) return;
     hallar.forEach(h => h.innerHTML = skelett({ alla: 8, senaste: 6, tre: 3 }[h.dataset.bilar]));
     let alla;
@@ -319,16 +321,11 @@
       return;
     }
     if (radEl) rad(radEl, alla);
-    if (meningEl) mening(meningEl, alla);
+    if (sokEl) snabbsok(sokEl, alla);
     if (filterEl) filter(filterEl, alla);
     if (bilEl) bilsida(bilEl, alla);
     hallar.forEach(h => { const n = { senaste: 6, tre: 3 }[h.dataset.bilar]; if (n) h.innerHTML = alla.slice(0, n).map(c => kort(c, TREDJE)).join(''); });
     $$('main [data-kalkyl][data-valjbil]').forEach(k => kalkyl(k, alla, null));
-    if ($('[data-antal-lager]')) $('[data-antal-lager]').textContent = alla.length;
-    if ($('[data-marken]')) {
-      $('[data-marken]').innerHTML = unika(alla, 'marke').map(([m, n]) => `<li><a href="/bilar?marke=${encodeURIComponent(m)}">${esc(m)}<small>${n}</small></a></li>`).join('');
-      $('[data-marken-sektion]').hidden = false;
-    }
   }
   window.hannoStart = start;
   start();

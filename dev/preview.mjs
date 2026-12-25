@@ -19,8 +19,8 @@ const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
 const skal = byt(readFileSync('public/index.html', 'utf8')).replace(/<main[^>]*>[\s\S]*<\/main>/, () => '<main id="innehall"></main>')
   .replace(/<link rel="(?:preload|preconnect|stylesheet|canonical|apple-touch-icon)"[^>]*>\n?/g, '').replace(/<meta property="og:image"[^>]*>\n?/, '')
   .replace(/<script src="[^>]*><\/script>/, () => `<meta name="robots" content="noindex"><style>${css}
-body{position:relative;padding-top:36px}.top{top:36px}.forslag{position:absolute;inset:0 0 auto;height:36px;padding:0 var(--kant);background:#0f1112;color:#fff;font-size:.9375rem;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>`)
-  .replace(/<title>.*?<\/title>/, '<title>Hanno Auto, förslag på ny sajt</title>\n<meta name="claude:search" content="Klickbart förslag på ny webbplats för bilhandlaren Hanno Auto i Södertälje. Man bläddrar bland begagnade bilar längs en prisskala, filtrerar lagret, öppnar en sida per bil och räknar på månadskostnad. Ljusgrå studio med stora smala rubriker och blå detaljer. Bilfirma, bilhandlare, begagnade bilar, prototyp.">')
+body{position:relative;padding-top:36px}.forslag{position:absolute;inset:0 0 auto;height:36px;padding:0 var(--kant);background:#0f1112;color:#fff;font-size:.9375rem;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>`)
+  .replace(/<title>.*?<\/title>/, '<title>Hanno Auto, förslag på ny sajt</title>\n<meta name="claude:search" content="Klickbart förslag på ny webbplats för bilhandlaren Hanno Auto i Södertälje. Man bläddrar bland begagnade bilar längs en prisskala, filtrerar lagret, öppnar en sida per bil och räknar på månadskostnad. Vit sida med blå knappar och stora bilfoton. Bilfirma, bilhandlare, begagnade bilar, prototyp.">')
   .replace('<header class="top">', '<p class="forslag">Förslag på ny sajt. Formulär skickas inte härifrån.</p>\n<header class="top">')
   .replace('</body>', () => `<script>
 const SIDOR=${js(sidor)},LAGER=${js(lager)};

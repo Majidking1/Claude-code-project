@@ -1,0 +1,32 @@
+---
+title: Sälj din bil eller byt in den | Hanno Auto i Södertälje
+description: Skicka registreringsnummer och miltal, så återkommer Hanno Auto med ett bud på din bil. Vi köper direkt eller tar bilen i inbyte.
+path: /salj-bil
+---
+<section class="sidhuvud">
+  <div class="wall"><h1>Här kan din bil stå</h1></div>
+  <div class="floor"><p class="lead">Skicka uppgifterna, så går vi igenom bilen och hör av oss med ett bud. Känns det rätt bokar vi en tid och ordnar resten.</p></div>
+</section>
+<section class="saljform">
+  <form action="/send-value.php" method="post" id="salj">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="plat"><span class="plat-ha" aria-hidden="true"></span><span class="dold">Registreringsnummer</span><input name="regnr" id="regnr" required maxlength="12" placeholder="ABC 123" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <div class="falt">
+      <label>Miltal<span class="enhet"><input name="miltal" id="miltal" required maxlength="20" inputmode="numeric" placeholder="12 500"><i>mil</i></span></label>
+      <label>Namn<input name="namn" id="namn" required maxlength="80" autocomplete="name"></label>
+      <label>Telefon<input type="tel" name="telefon" id="telefon" required maxlength="30" autocomplete="tel"></label>
+      <label>E-post<input type="email" name="email" id="email" required maxlength="120" autocomplete="email"></label>
+      <label class="hel">Något vi bör veta om bilen? <small>Valfritt</small><textarea name="info" id="info" rows="4" maxlength="1500" placeholder="Skick, utrustning, servicehistorik"></textarea></label>
+    </div>
+    <label class="kryss"><input type="checkbox" id="samtycke" required><span>Hanno Auto får kontakta mig om värderingen. Så <a href="/integritetspolicy">hanterar vi dina uppgifter</a>.</span></label>
+    <button class="btn stor" type="submit">Skicka och få ett bud</button>
+  </form>
+  <aside>
+    <h2>Hellre på telefon?</h2>
+    <p>Ha registreringsnummer och miltal framme när du ringer. Vi har öppet alla dagar 08–20.</p>
+    <p><a class="nummer" href="tel:+46767029991">076-702 99 91</a></p>
+    <h2>Vill du byta in den?</h2>
+    <p>Skriv i meddelandet vilken av våra bilar du är ute efter, så räknar vi på mellanskillnaden direkt.</p>
+    <p><a href="/bilar">Se bilarna i lager</a></p>
+  </aside>
+</section>

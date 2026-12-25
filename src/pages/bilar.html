@@ -1,0 +1,29 @@
+---
+title: Bilar i lager | Hanno Auto i Södertälje
+description: Alla begagnade bilar i lager hos Hanno Auto i Södertälje. Filtrera på märke, växellåda, drivmedel, pris, miltal och årsmodell.
+path: /bilar
+---
+<section class="sidhuvud lag">
+  <div class="wall"><h1>Bilar i lager</h1></div>
+  <div class="floor"><p class="lead" data-lagerrad>Alla står fotade på samma plats och från samma håll, så att de är lätta att jämföra.</p></div>
+</section>
+<section class="lager">
+  <form class="filter" id="filter" action="/bilar" method="get">
+    <div class="filter-topp">
+      <label class="sok"><span class="dold">Sök märke eller modell</span><input type="search" name="q" id="f-q" placeholder="Sök märke eller modell" autocomplete="off"></label>
+      <button class="filterknapp" type="button" aria-expanded="false" aria-controls="filter-mer">Fler filter</button>
+      <label class="sortera"><span>Sortera</span><select name="sort" id="f-sort"><option value="">Senast inkomna</option><option value="pris">Lägsta pris</option><option value="-pris">Högsta pris</option><option value="mil">Lägsta miltal</option><option value="-ar">Nyaste årsmodell</option></select></label>
+    </div>
+    <fieldset class="marke"><legend class="dold">Märke</legend><div class="chips" data-chips="marke"></div></fieldset>
+    <div class="filter-mer" id="filter-mer">
+      <fieldset><legend>Drivmedel</legend><div class="chips" data-chips="drivmedel"></div></fieldset>
+      <fieldset><legend>Växellåda</legend><div class="chips" data-chips="vaxellada"></div></fieldset>
+      <label class="reglage"><span>Högsta pris <output data-ut="maxpris"></output></span><input type="range" name="maxpris" id="f-maxpris" step="10000"></label>
+      <label class="reglage"><span>Högsta miltal <output data-ut="maxmil"></output></span><input type="range" name="maxmil" id="f-maxmil" step="1000"></label>
+      <label class="reglage"><span>Årsmodell <output data-ut="fran"></output></span><input type="range" name="fran" id="f-fran" step="1"></label>
+    </div>
+  </form>
+  <div class="resultat"><p role="status" data-traffar>Hämtar lagret</p><button class="rensa" type="button" data-rensa hidden>Rensa filter</button></div>
+  <h2 class="dold">Bilarna</h2>
+  <div class="hall fyra" data-bilar="alla"></div>
+</section>

@@ -1,0 +1,87 @@
+---
+title: Begagnade bilar i Södertälje | Hanno Auto
+description: Begagnade bilar i Södertälje med garanti 3–36 månader, finansiering, inbyte och hemleverans i hela Sverige. Se hela lagret hos Hanno Auto.
+path: /
+---
+<section class="rad" id="rad" aria-label="Bilar i lager, från lägsta till högsta pris">
+  <h1>Begagnade bilar i Södertälje</h1>
+  <div class="vagg" id="vagg" tabindex="-1"></div>
+  <div class="golv">
+    <div class="skylt">
+      <p class="skylt-namn" data-namn>Hämtar lagret</p>
+      <p class="skylt-fakta" data-fakta>&nbsp;</p>
+      <p class="skylt-pris" data-pris>&nbsp;</p>
+      <div class="skylt-knappar">
+        <button class="pil" type="button" data-steg="-1" aria-label="Billigare bil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+        <button class="pil" type="button" data-steg="1" aria-label="Dyrare bil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+        <a class="btn ljus" data-lank href="/bilar">Se bilen</a>
+      </div>
+    </div>
+    <div class="skala" id="skala">
+      <div class="skala-streck" aria-hidden="true"></div>
+      <input type="range" min="0" max="1000" step="1" value="500" aria-label="Bläddra bland bilarna efter pris">
+      <div class="skala-tal" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mening">
+  <form action="/bilar" method="get" id="mening">
+    <p>
+      Jag söker en bil med
+      <span class="val"><select name="vaxellada" id="m-vaxel" aria-label="Växellåda"><option value="">valfri växellåda</option><option value="Automatisk">automatlåda</option><option value="Manuell">manuell låda</option></select></span>
+      som går på
+      <span class="val"><select name="drivmedel" id="m-driv" aria-label="Drivmedel"><option value="">valfritt drivmedel</option></select></span>
+      och kostar högst
+      <span class="val"><select name="maxpris" id="m-pris" aria-label="Högsta pris"><option value="">vad som helst</option><option value="60000">60 000 kr</option><option value="80000">80 000 kr</option><option value="100000">100 000 kr</option><option value="150000">150 000 kr</option><option value="200000">200 000 kr</option></select></span>
+    </p>
+    <button class="btn stor" type="submit" data-antal>Visa bilarna</button>
+  </form>
+</section>
+
+<section class="del">
+  <div class="rubrik">
+    <h2>Senast inkomna</h2>
+    <a href="/bilar">Hela lagret</a>
+  </div>
+  <div class="hall tre" data-bilar="senaste"></div>
+</section>
+
+<section class="marken" data-marken-sektion hidden>
+  <h2>Märken i hallen just nu</h2>
+  <ul data-marken></ul>
+</section>
+
+<section class="tom">
+  <div class="tom-vagg"><h2>Här kan din bil stå</h2></div>
+  <div class="tom-golv">
+    <form action="/salj-bil" method="get">
+      <label class="plat"><span class="plat-ha" aria-hidden="true"></span><span class="dold">Registreringsnummer</span><input name="regnr" id="hem-regnr" placeholder="ABC 123" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+      <button class="btn ljus stor" type="submit">Få ett bud</button>
+    </form>
+    <p>Skriv registreringsnumret, så frågar vi efter miltal och hur vi når dig på nästa sida. Vi köper bilen direkt eller tar den i inbyte.</p>
+  </div>
+</section>
+
+<section class="ordnar">
+  <h2>Det här ordnar vi vid köpet</h2>
+  <dl>
+    <div><dt><a href="/garanti-tillval">Garanti</a></dt><dd>3 till 36 månader genom Garantigruppen. Vi går igenom vilket skydd som passar bilen.</dd></div>
+    <div><dt><a href="/finansiering">Finansiering</a></dt><dd>Lån via LF Finans eller MyMoney. Räkna själv på månadskostnaden för varje bil.</dd></div>
+    <div><dt><a href="/salj-bil">Inbyte</a></dt><dd>Vi värderar bilen du har i dag och drar av den på priset.</dd></div>
+    <div><dt><a href="/garanti-tillval#utrustning">Utrustning</a></dt><dd>Dragkrok, extraljus, motorvärmare, kupévärmare, backkamera och Apple CarPlay.</dd></div>
+    <div><dt><a href="/kontakt">Hemleverans</a></dt><dd>Bilen kan levereras hem till dig, var du än bor i Sverige.</dd></div>
+  </dl>
+</section>
+
+<section class="besok">
+  <h2>Brunnsängsvägen 20</h2>
+  <div class="besok-in">
+    <p>Vi finns i Södertälje och har öppet alla dagar 08–20. Ring innan du kommer, så ser vi till att bilen står framme och att någon har tid för dig.</p>
+    <p class="besok-lankar">
+      <a class="btn" href="tel:+46767029991">Ring 076-702 99 91</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Hanno+Auto+Brunns%C3%A4ngsv%C3%A4gen+20+S%C3%B6dert%C3%A4lje" target="_blank" rel="noopener">Vägbeskrivning</a>
+      <a href="https://www.google.com/search?q=Hanno+Auto+S%C3%B6dert%C3%A4lje+omd%C3%B6men" target="_blank" rel="noopener">4,9 i betyg på Google</a>
+    </p>
+  </div>
+</section>
